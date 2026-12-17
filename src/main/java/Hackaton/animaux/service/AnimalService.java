@@ -32,8 +32,12 @@ public class AnimalService {
         return animalRepository.save(animal);
    }
 
-   public void delete(Integer id){
-        animalRepository.deleteById(id);
+   public boolean delete(Integer id){
+       if (!animalRepository.existsById(id)) {
+           return false;
+       }
+       animalRepository.deleteById(id);
+       return true;
    }
 
    public Animal update(Integer id, Animal data){
@@ -54,4 +58,6 @@ public class AnimalService {
        }
        return animalRepository.findBySpeciesId(species.getId());
    }
+
+
 }

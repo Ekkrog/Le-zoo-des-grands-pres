@@ -20,4 +20,11 @@ public class SpeciesService {
         }
         return repository.findByNameContainingIgnoreCase(name);
     }
+    public boolean delete(Integer id){
+        if (!repository.existsById(id)) {
+            return false;
+        }
+        repository.deleteById(id);
+        return true;
+    }
 }
