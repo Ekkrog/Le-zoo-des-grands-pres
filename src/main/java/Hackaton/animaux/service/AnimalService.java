@@ -1,19 +1,22 @@
 package Hackaton.animaux.service;
 
 import Hackaton.animaux.model.Animal;
+import Hackaton.animaux.model.Species;
 import Hackaton.animaux.repository.AnimalRepository;
+import Hackaton.animaux.repository.SpeciesRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 // Le métier : ce qu'on cherche parmi les animaux. Ni HTTP ni JSON ici.
 @Service
 public class AnimalService {
     private final AnimalRepository animalRepository;
+    private final SpeciesRepository speciesRepository;
 
-    public AnimalService(AnimalRepository animalRepository) {
+    public AnimalService(AnimalRepository animalRepository, SpeciesRepository speciesRepository) {
         this.animalRepository = animalRepository;
+        this.speciesRepository = speciesRepository;
     }
 
     public List<Animal> findAll() {
@@ -27,5 +30,28 @@ public class AnimalService {
 
    public Animal create(Animal animal){
         return animalRepository.save(animal);
+   }
+
+   public void delete(Integer id){
+        animalRepository.deleteById(id);
+   }
+
+   public Animal update(Integer id, Animal data){
+        Animal animal = animalRepository.findById(id).orElse(null);
+        if (animal == null) {
+            return null;
+        }
+        animal.setName(data.getName());
+        animal.setAge(data.getAge());
+        animal.setSpeciesId(data.getSpeciesId());
+        animal.setCares(data.getCares());
+        return animalRepository.save(animal);
+   }
+   public List<Animal> findBySpeciesName(String speciesName) {
+       Species species = speciesRepository.findByNameIgnoreCase(speciesName).orElse(null);
+       if (species == null) {
+           return List.of();
+       }
+       return animalRepository.findBySpeciesId(species.getId());
    }
 }

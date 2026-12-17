@@ -49,11 +49,27 @@ public class Animal {
         return age;
     }
 
-    public Integer getSpeciesId () {
+    public Integer getSpeciesId() {
         return speciesId;
     }
 
     public List<String> getCares() {
         return cares;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public void setSpeciesId(Integer speciesId) {
+        this.speciesId = speciesId;
+    }
+
+    public void setCares(List<String> cares) {
+        this.cares = cares;
     }
 }
