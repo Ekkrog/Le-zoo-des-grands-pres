@@ -20,18 +20,12 @@ public class AnimalService {
         return animalRepository.findAll();
     }
 
-    // Les animaux dont le nom contient le texte cherché, sans tenir compte des majuscules.
-    public List<Animal> findByName(String name) {
-        List<Animal> result = new ArrayList<>();
-        for (Animal animal : animalRepository.findAll()) {
-            if (animal.getName().toLowerCase().contains(name.toLowerCase())) {
-                result.add(animal);
-            }
-        }
-        return result;
+    // Modification et ajout de findByName() et create()
+    public List<Animal> findByName(String name){
+        return animalRepository.findByNameContainingIgnoreCase(name);
     }
 
-    public void create(Animal animal) {
-        animalRepository.create(animal);
-    }
+   public Animal create(Animal animal){
+        return animalRepository.save(animal);
+   }
 }
