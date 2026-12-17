@@ -18,9 +18,6 @@ public class SpeciesService {
         if (name == null || name.isBlank()) {
             return repository.findAll();
         }
-        String search = name.toLowerCase();
-        return repository.findAll().stream()
-                .filter(species -> species.getName().toLowerCase().contains(search))
-                .toList();
+        return repository.findByNameContainingIgnoreCase(name);
     }
 }
