@@ -37,4 +37,11 @@ public class AnimalControllerTest {
         mockMvc.perform(get("/animals").param("name", "dragon"))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void getAnimalsWithSpecies_returns200WithFullSpecies() throws Exception {
+        mockMvc.perform(get("/animals/with-species"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].species.name").exists());
+    }
 }

@@ -34,6 +34,12 @@ public class AnimalController {
         return ResponseEntity.ok(service.findAll());
     }
 
+    // Les animaux avec leur espèce complète : l'animal porte déjà son espèce
+    @GetMapping("/animals/with-species")
+    public ResponseEntity<List<Animal>> findAllWithSpecies() {
+        return ResponseEntity.ok(service.findAll());
+    }
+
     @PostMapping("/animals")
     public ResponseEntity<Animal> create(@RequestBody Animal animal) {
         service.create(animal);
