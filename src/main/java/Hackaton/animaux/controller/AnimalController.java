@@ -7,7 +7,9 @@ import Hackaton.animaux.service.AnimalService;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -39,8 +41,22 @@ public class AnimalController {
     }
 
     @PostMapping("/animals")
-    public ResponseEntity<Animal> create(@RequestBody Animal animal) {
+    public ResponseEntity<Object> create(@RequestBody Animal animal) {
+        if (!service.speciesExists(animal.getSpeciesId())) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "Espèce introuvable"));
+        }
         service.create(animal);
         return ResponseEntity.status(HttpStatus.CREATED).body(animal);
+    }
+
+    @DeleteMapping("/animals/{id}")
+    public ResponseEntity<Object> delete(@PathVariable Integer id) {
+        if (!service.exists(id)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "Animal introuvable"));
+        }
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

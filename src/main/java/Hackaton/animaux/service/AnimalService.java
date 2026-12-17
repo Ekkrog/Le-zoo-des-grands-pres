@@ -57,4 +57,7 @@ public class AnimalService {
     public boolean speciesExists(Integer speciesId) {
         return speciesId != null && speciesRepository.existsById(speciesId);
     }
+    public boolean exists(Integer id) {
+        return animalRepository.existsById(id);
+    }
 }
