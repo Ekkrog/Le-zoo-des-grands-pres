@@ -20,7 +20,7 @@ public class AnimalService {
         return animalRepository.findAll();
     }
 
-    // Modification et ajout de findByName() et ceate()
+    // Modification et ajout de findByName() et create()
     public List<Animal> findByName(String name){
         return animalRepository.findByNameContainingIgnoreCase(name);
     }
