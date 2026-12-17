@@ -20,4 +20,7 @@ public class SpeciesService {
         }
         return repository.findByNameContainingIgnoreCase(name);
     }
+     public Species create(Species species) {
+        return repository.save(species);
+    }
 }
