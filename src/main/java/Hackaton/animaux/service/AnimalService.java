@@ -54,4 +54,7 @@ public class AnimalService {
        }
        return animalRepository.findBySpeciesId(species.getId());
    }
+    public boolean speciesExists(Integer speciesId) {
+        return speciesId != null && speciesRepository.existsById(speciesId);
+    }
 }
