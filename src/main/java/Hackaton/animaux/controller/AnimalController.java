@@ -2,7 +2,9 @@ package Hackaton.animaux.controller;
 
 import Hackaton.animaux.model.Animal;
 import Hackaton.animaux.service.AnimalService;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+// Le @RequestBody de Spring, pas celui de Swagger (io.swagger.v3.oas.annotations.parameters) :
+// avec celui de Swagger, Spring ne lisait pas le JSON du corps, et POST /animals répondait 400.
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

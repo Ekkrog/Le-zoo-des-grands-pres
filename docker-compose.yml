@@ -1,0 +1,16 @@
+# PostgreSQL du zoo, dans Docker.
+#   docker compose up -d       démarre la base (la première fois : crée la base et joue sql/)
+#   docker compose down -v     arrête et efface tout : au prochain up, la base repart de zéro
+services:
+  zoo-db:
+    image: postgres:17
+    container_name: zoo-db
+    environment:
+      POSTGRES_DB: zoo
+      POSTGRES_USER: zoo
+      POSTGRES_PASSWORD: zoo
+    ports:
+      # 5433 sur votre poste, comme la base du J10 : arrêtez-la si elle tourne encore (docker ps)
+      - "5433:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
