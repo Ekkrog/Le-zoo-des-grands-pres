@@ -35,7 +35,11 @@ public class AnimalController {
     }
 
     @PostMapping("/animals")
-    public ResponseEntity<Animal> create(@RequestBody Animal animal) {
+    public ResponseEntity<Object> create(@RequestBody Animal animal) {
+        if (!service.speciesExists(animal.getSpeciesId())) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "Espèce introuvable"));
+        }
         service.create(animal);
         return ResponseEntity.status(HttpStatus.CREATED).body(animal);
     }

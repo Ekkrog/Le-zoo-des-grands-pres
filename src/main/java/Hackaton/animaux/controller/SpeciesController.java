@@ -27,10 +27,18 @@ public class SpeciesController {
         return ResponseEntity.ok(result);
     }
     @DeleteMapping("/species/{id}")
-    public ResponseEntity<Object> delete(@PathVariable Integer id){
-        if(service.delete(id)){
-            return ResponseEntity.noContent().build();
+    public ResponseEntity<Object> delete(@PathVariable Integer id) {
+
+        if (!service.exists(id)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("message", "Espèce introuvable"));
         }
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Escpece introuvable.."));
+
+        if (service.isUsed(id)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("message", "Espèce encore utilisée par un animal"));
+        }
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
