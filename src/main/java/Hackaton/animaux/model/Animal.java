@@ -1,9 +1,14 @@
 package Hackaton.animaux.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import org.hibernate.annotations.CollectionIdJdbcTypeCode;
 
 import java.util.List;
 
@@ -19,8 +24,14 @@ public class Animal {
     private String name;
     private int age;
 
-    // La clé étrangère : l'id de l'espèce, lu dans l colonne species_id
+    // L'id de l'espèce : celui qu'on écrit, dans un POST ou un PUT
+    @Column(name = "species_id")
     private Integer speciesId;
+
+    // L'espèce complète, sur la même colonne : en lecture seule
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "species_id", insertable = false, updatable = false)
+    private Species species;
 
     // Lu directement dans la colonne cares, de type TEXT[]
     private List<String> cares;
@@ -51,6 +62,10 @@ public class Animal {
 
     public Integer getSpeciesId() {
         return speciesId;
+    }
+
+    public Species getSpecies() {
+        return species;
     }
 
     public List<String> getCares() {
