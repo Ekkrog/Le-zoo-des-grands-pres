@@ -4,13 +4,9 @@ import Hackaton.animaux.model.Animal;
 import Hackaton.animaux.service.AnimalService;
 // Le @RequestBody de Spring, pas celui de Swagger (io.swagger.v3.oas.annotations.parameters) :
 // avec celui de Swagger, Spring ne lisait pas le JSON du corps, et POST /animals répondait 400.
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Map;
@@ -43,4 +39,13 @@ public class AnimalController {
         service.create(animal);
         return ResponseEntity.status(HttpStatus.CREATED).body(animal);
     }
-}
+
+    @DeleteMapping("/animals/{id}")
+    public ResponseEntity<Object> delete(@PathVariable Integer id){
+        if(service.delete(id)){
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Animal introuvable.."));
+        }
+    }
+
